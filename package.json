@@ -1,0 +1,12 @@
+{
+  "name": "mc-tunnel",
+  "version": "1.0.0",
+  "description": "Minecraft-Tunnel mit Dashboard – Server ohne Portfreigabe erreichbar machen",
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "setup": "node setup.js",
+    "relay": "node relay/relay.js",
+    "client": "node client/agent.js"
+  }
+}

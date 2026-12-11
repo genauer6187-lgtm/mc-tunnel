@@ -1,0 +1,9 @@
+services:
+  relay:
+    build: .
+    restart: unless-stopped
+    environment:
+      TUNNEL_TOKEN: "${TUNNEL_TOKEN:-change-me}"
+    ports:
+      - "7000:7000"
+      - "25565-25575:25565-25575"
