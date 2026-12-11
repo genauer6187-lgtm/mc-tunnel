@@ -19,7 +19,7 @@ UninstallDisplayName=MC Tunnel
 Name: "german"; MessagesFile: "compiler:Languages\German.isl"
 [Tasks]
 Name: "desktopicon"; Description: "Desktop-Verknüpfung erstellen"
-Name: "autostart"; Description: "MC Tunnel mit Windows starten"; Flags: unchecked
+Name: "autostart"; Description: "MC Tunnel automatisch mit Windows starten"
 [Files]
 Source: "dist\mc-tunnel.exe"; DestDir: "{app}"; Flags: ignoreversion
 [Icons]

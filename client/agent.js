@@ -9,7 +9,7 @@ const CFG = process.pkg
   : path.join(__dirname, '..', 'client.config.json');
 if (process.pkg) fs.mkdirSync(path.dirname(CFG), { recursive: true });
 const defaults = { relayHost: '', relayPort: 7000, token: '', localHost: '127.0.0.1', localPort: 25565,
-  remotePort: 25565, dashboardPort: 8080, autoStart: false };
+  remotePort: 25565, dashboardPort: 8080, autoStart: true };
 const load = () => { try { return { ...defaults, ...JSON.parse(fs.readFileSync(CFG, 'utf8')) }; } catch { return { ...defaults }; } };
 let cfg = load();
 

@@ -8,7 +8,7 @@
   },
   "scripts": {
     "setup": "node setup.js",
-    "relay": "node relay/relay.js",
+    "relay": "python3 relay/relay.py",
     "client": "node client/agent.js"
   },
   "pkg": {

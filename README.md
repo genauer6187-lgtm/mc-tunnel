@@ -1,38 +1,30 @@
 # ⛏️ MC Tunnel
 
 Mach deinen Minecraft-Server von überall erreichbar – **ohne Portfreigabe im Router**.
-**Kein Node.js, keine Installation von irgendwelchen Programmen nötig** – nur herunterladen und starten.
+Der Server (Relay) läuft in **Python** und startet **automatisch von allein**. Auf deinem PC brauchst du nur den Installer.
 
 ```
-Spieler ──▶ Relay (VPS, öffentliche IP) ◀══ Tunnel ══ Client (bei dir) ──▶ Minecraft-Server
+Spieler ──▶ Relay (Python, VPS) ◀══ Tunnel ══ Client (Windows) ──▶ Minecraft-Server
 ```
 
-## Download
-Auf der Seite **[Releases](../../releases/latest)** unter *Assets*:
+## 1. Server (einmalig, danach läuft er immer)
+Auf einem Linux-Server mit öffentlicher IP (VPS):
+```bash
+git clone https://github.com/genauer6187-lgtm/mc-tunnel && cd mc-tunnel
+sudo bash relay/install.sh
+```
+Das war's: Der Relay läuft als Dienst, startet beim Hochfahren und nach Abstürzen neu.
+Am Ende wird dein **Token** angezeigt – den brauchst du im Client.
+Alternativ mit Docker: `TUNNEL_TOKEN=geheim docker compose up -d`
 
-| Datei | Wofür |
-|---|---|
-| `MC-Tunnel-Setup.exe` | Windows-Installer für den **Client** (bei dir zuhause) |
-| `mc-tunnel-relay-linux` | **Relay** für deinen Server/VPS (Linux) |
+## 2. Client (Windows)
+`MC-Tunnel-Setup.exe` aus den **[Releases](../../releases/latest)** installieren (kein Node.js nötig).
+Im Dashboard Server-Adresse und Token eintragen → **Speichern**. Ab dann verbindet er sich bei jedem Windows-Start automatisch.
 
-## So geht's
-1. **Relay** auf dem VPS starten (einmalig, Firewall: TCP 7000 und 25565-25575 öffnen):
-   ```bash
-   chmod +x mc-tunnel-relay-linux
-   TUNNEL_TOKEN=dein-geheimes-passwort ./mc-tunnel-relay-linux
-   ```
-2. **`MC-Tunnel-Setup.exe`** bei dir installieren und starten – das Dashboard öffnet sich im Browser.
-3. Im Dashboard Relay-Adresse, Token und Ports eintragen → **Speichern** → **Tunnel starten**.
-4. In Minecraft die angezeigte Adresse eintragen, z. B. `mein-server.de:25565`.
-
-Windows zeigt evtl. „Unbekannter Herausgeber“: *Weitere Informationen → Trotzdem ausführen*.
+## 3. Spielen
+In Minecraft die im Dashboard angezeigte Adresse eintragen, z. B. `mein-server.de:25565`.
 
 ## Sicherheit
-- Langer, zufälliger Token (Passwort) für den Relay.
-- Das Dashboard ist nur lokal erreichbar (127.0.0.1).
+- Langer, zufälliger Token; Dashboard nur lokal (127.0.0.1) erreichbar.
 - Auf dem Minecraft-Server `online-mode=true` und Whitelist aktivieren.
-- Nur Java Edition (TCP), nicht Bedrock.
-
-## Für Entwickler
-Aus dem Quellcode (Node.js ≥ 18): `npm run setup`, `npm run relay`, `npm run client`.
-Releases baut GitHub Actions automatisch (`.github/workflows/build.yml`).
+- Nur Java Edition (TCP).

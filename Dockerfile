@@ -1,7 +1,6 @@
-FROM node:20-alpine
+FROM python:3.12-alpine
 WORKDIR /app
-COPY package.json ./
-COPY relay ./relay
+COPY relay/relay.py .
 ENV TUNNEL_TOKEN=change-me
 EXPOSE 7000 25565-25575
-CMD ["node", "relay/relay.js"]
+CMD ["python", "-u", "relay.py"]
