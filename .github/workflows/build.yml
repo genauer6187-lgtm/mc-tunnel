@@ -1,0 +1,39 @@
+name: Installer bauen
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release-Tag, an den die Dateien angehängt werden
+        required: true
+        default: v1.0.0
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Programme bauen
+        shell: pwsh
+        run: |
+          npx --yes @yao-pkg/pkg client/agent.js --config package.json --targets node20-win-x64 --output dist/mc-tunnel.exe
+          npx --yes @yao-pkg/pkg relay/relay.js --config package.json --targets node20-linux-x64 --output dist/mc-tunnel-relay-linux
+      - name: Windows-Installer bauen
+        shell: pwsh
+        run: |
+          $iscc = (Get-Command iscc -ErrorAction SilentlyContinue).Source
+          if (-not $iscc) { $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" }
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress; $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" }
+          & $iscc "/DVersion=$($env:TAG.TrimStart('v'))" installer.iss
+      - name: An Release anhängen
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload $env:TAG dist/MC-Tunnel-Setup.exe dist/mc-tunnel-relay-linux --clobber --repo ${{ github.repository }}

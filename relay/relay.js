@@ -2,7 +2,7 @@
 // Relay: läuft auf einem Server mit öffentlicher IP. Nimmt Spieler an und leitet sie durch den Tunnel zum Client.
 const net = require('net'), crypto = require('crypto'), fs = require('fs'), path = require('path');
 
-const file = path.join(__dirname, '..', 'relay.config.json');
+const file = process.pkg ? path.join(process.cwd(), 'relay.config.json') : path.join(__dirname, '..', 'relay.config.json');
 const cfg = { controlPort: 7000, token: 'change-me', portMin: 25565, portMax: 25575,
   ...(fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : {}) };
 if (process.env.TUNNEL_TOKEN) cfg.token = process.env.TUNNEL_TOKEN;

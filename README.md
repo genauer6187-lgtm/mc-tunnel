@@ -37,3 +37,8 @@ Der Minecraft-Server (`server-port=25565`) muss lokal laufen.
 - Das Dashboard ist nur lokal erreichbar (127.0.0.1).
 - Aktiviere `online-mode=true` und eine Whitelist auf dem Minecraft-Server.
 - Für Minecraft Bedrock (UDP) ist dieser Tunnel nicht gedacht – nur Java Edition (TCP).
+
+## Download (ohne Node.js)
+Unter **Releases** gibt es fertige Dateien:
+- `MC-Tunnel-Setup.exe` – Windows-Installer für den Client (öffnet das Dashboard automatisch)
+- `mc-tunnel-relay-linux` – Relay für den VPS (`TUNNEL_TOKEN=geheim ./mc-tunnel-relay-linux`)

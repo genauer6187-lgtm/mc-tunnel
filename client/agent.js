@@ -2,7 +2,12 @@
 // Client: läuft neben deinem Minecraft-Server, baut den Tunnel zum Relay auf und bringt ein Dashboard mit.
 const net = require('net'), http = require('http'), fs = require('fs'), path = require('path');
 
-const CFG = path.join(__dirname, '..', 'client.config.json');
+const os = require('os');
+// Als fertige .exe liegt die Config unter %APPDATA%\MC-Tunnel, sonst neben dem Projekt
+const CFG = process.pkg
+  ? path.join(process.env.APPDATA || path.join(os.homedir(), '.config'), 'MC-Tunnel', 'client.config.json')
+  : path.join(__dirname, '..', 'client.config.json');
+if (process.pkg) fs.mkdirSync(path.dirname(CFG), { recursive: true });
 const defaults = { relayHost: '', relayPort: 7000, token: '', localHost: '127.0.0.1', localPort: 25565,
   remotePort: 25565, dashboardPort: 8080, autoStart: false };
 const load = () => { try { return { ...defaults, ...JSON.parse(fs.readFileSync(CFG, 'utf8')) }; } catch { return { ...defaults }; } };
@@ -85,4 +90,5 @@ http.createServer((req, res) => {
 }).listen(cfg.dashboardPort, '127.0.0.1', () => {
   console.log(`\n  ⛏️  Dashboard: http://localhost:${cfg.dashboardPort}\n`);
   if (cfg.autoStart && cfg.relayHost && cfg.token) start();
+  if (process.pkg && process.platform === 'win32') require('child_process').exec(`start "" http://localhost:${cfg.dashboardPort}`);
 });
