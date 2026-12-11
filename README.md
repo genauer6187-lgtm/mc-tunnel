@@ -1,44 +1,38 @@
 # ⛏️ MC Tunnel
 
-Mach deinen Minecraft-Server von überall erreichbar – **ohne Portfreigabe im Router**. Keine Abhängigkeiten, nur Node.js ≥ 18.
+Mach deinen Minecraft-Server von überall erreichbar – **ohne Portfreigabe im Router**.
+**Kein Node.js, keine Installation von irgendwelchen Programmen nötig** – nur herunterladen und starten.
 
 ```
-Spieler ──▶ Relay (öffentliche IP) ◀══ Tunnel ══ Client (bei dir) ──▶ Minecraft-Server
+Spieler ──▶ Relay (VPS, öffentliche IP) ◀══ Tunnel ══ Client (bei dir) ──▶ Minecraft-Server
 ```
 
-## Was du brauchst
-- Einen kleinen Server mit öffentlicher IP (z. B. günstiger VPS) für den **Relay**
-- Deinen PC/Server mit Minecraft für den **Client**
+## Download
+Auf der Seite **[Releases](../../releases/latest)** unter *Assets*:
 
-## 1. Relay einrichten (auf dem VPS)
-```bash
-git clone https://github.com/DEIN-NAME/mc-tunnel && cd mc-tunnel
-npm run setup        # "relay" wählen, Token notieren
-npm run relay
-```
-Oder mit Docker: `TUNNEL_TOKEN=meinGeheimesToken docker compose up -d`
+| Datei | Wofür |
+|---|---|
+| `MC-Tunnel-Setup.exe` | Windows-Installer für den **Client** (bei dir zuhause) |
+| `mc-tunnel-relay-linux` | **Relay** für deinen Server/VPS (Linux) |
 
-Firewall: TCP **7000** und **25565-25575** öffnen.
+## So geht's
+1. **Relay** auf dem VPS starten (einmalig, Firewall: TCP 7000 und 25565-25575 öffnen):
+   ```bash
+   chmod +x mc-tunnel-relay-linux
+   TUNNEL_TOKEN=dein-geheimes-passwort ./mc-tunnel-relay-linux
+   ```
+2. **`MC-Tunnel-Setup.exe`** bei dir installieren und starten – das Dashboard öffnet sich im Browser.
+3. Im Dashboard Relay-Adresse, Token und Ports eintragen → **Speichern** → **Tunnel starten**.
+4. In Minecraft die angezeigte Adresse eintragen, z. B. `mein-server.de:25565`.
 
-## 2. Client einrichten (bei dir zuhause)
-```bash
-npm run client       # öffnet das Dashboard auf http://localhost:8080
-```
-Windows: Doppelklick auf `start-client.bat`.
-Im Dashboard Relay-Adresse, Token und Ports eintragen → **Speichern** → **Tunnel starten**.
-Alternativ: `npm run setup` und „client“ wählen.
-
-## 3. Spielen
-Im Minecraft-Multiplayer die angezeigte Adresse eintragen, z. B. `mein-server.de:25565`.
-Der Minecraft-Server (`server-port=25565`) muss lokal laufen.
+Windows zeigt evtl. „Unbekannter Herausgeber“: *Weitere Informationen → Trotzdem ausführen*.
 
 ## Sicherheit
-- Nutze einen langen, zufälligen Token (`npm run setup` erzeugt einen).
+- Langer, zufälliger Token (Passwort) für den Relay.
 - Das Dashboard ist nur lokal erreichbar (127.0.0.1).
-- Aktiviere `online-mode=true` und eine Whitelist auf dem Minecraft-Server.
-- Für Minecraft Bedrock (UDP) ist dieser Tunnel nicht gedacht – nur Java Edition (TCP).
+- Auf dem Minecraft-Server `online-mode=true` und Whitelist aktivieren.
+- Nur Java Edition (TCP), nicht Bedrock.
 
-## Download (ohne Node.js)
-Unter **Releases** gibt es fertige Dateien:
-- `MC-Tunnel-Setup.exe` – Windows-Installer für den Client (öffnet das Dashboard automatisch)
-- `mc-tunnel-relay-linux` – Relay für den VPS (`TUNNEL_TOKEN=geheim ./mc-tunnel-relay-linux`)
+## Für Entwickler
+Aus dem Quellcode (Node.js ≥ 18): `npm run setup`, `npm run relay`, `npm run client`.
+Releases baut GitHub Actions automatisch (`.github/workflows/build.yml`).
